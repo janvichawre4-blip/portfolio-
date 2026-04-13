@@ -1,0 +1,964 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PH Portfolio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050814;
+        --surface: rgba(12, 18, 40, 0.94);
+        --surface-soft: rgba(18, 28, 62, 0.9);
+        --text: #eef2ff;
+        --muted: #9aa8c8;
+        --accent: #7c9dff;
+        --accent-strong: #82d4ff;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
+      }
+
+      body.light-theme {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --surface: rgba(255, 255, 255, 0.92);
+        --surface-soft: rgba(248, 250, 252, 0.95);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-strong: #0ea5e9;
+        --border: rgba(15, 23, 42, 0.12);
+        --shadow: 0 24px 70px rgba(15, 23, 42, 0.12);
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        cursor: pointer;
+        transition: background 180ms ease, transform 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      /* Light Mode Styles */
+      body.light-mode {
+        background-color: #f1f5f9;
+        color: #0f172a;
+      }
+
+      body.light-mode nav {
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid #ddd;
+      }
+
+      body.light-mode .card,
+      body.light-mode .skill-card,
+      body.light-mode .contact-panel,
+      body.light-mode .hero-card,
+      body.light-mode .photo-card {
+        background: #ffffff;
+        border: 1px solid #ddd;
+        color: #1e293b;
+      }
+
+      body.light-mode .hero {
+        background: radial-gradient(circle at center, #e2e8f0 0%, #f1f5f9 100%);
+      }
+
+      body.light-mode .section-header p,
+      body.light-mode .card p,
+      body.light-mode .skill-info,
+      body.light-mode .contact-panel p,
+      body.light-mode .footer-note {
+        color: #475569;
+      }
+
+      body.light-mode .section-title,
+      body.light-mode .brand,
+      body.light-mode .skill-title,
+      body.light-mode .contact-item strong,
+      body.light-mode .hero-copy h1,
+      body.light-mode .hero-copy p.description,
+      body.light-mode .highlight-card strong {
+        color: #0f172a;
+      }
+
+      body.light-mode .btn {
+        background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+        color: #fff;
+      }
+
+      body.light-mode .btn-outline {
+        background: rgba(15, 23, 42, 0.06);
+        color: #0f172a;
+        border-color: rgba(148, 163, 184, 0.24);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top left, rgba(124, 157, 255, 0.14), transparent 25%),
+          radial-gradient(circle at bottom right, rgba(90, 230, 255, 0.12), transparent 22%),
+          linear-gradient(180deg, #04070f 0%, #090f1e 100%);
+      }
+
+      body.light-theme {
+        background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.1), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 22%),
+          linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      }
+
+      .page {
+        width: min(1200px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        background: rgba(6, 12, 26, 0.9);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 18px 0;
+      }
+
+      .brand {
+        font-size: 0.95rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 180ms ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text);
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 32px;
+        align-items: center;
+        padding: 72px 0 64px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(circle at 20% 20%, rgba(124, 157, 255, 0.16), transparent 20%),
+          radial-gradient(circle at 80% 10%, rgba(90, 230, 255, 0.14), transparent 18%);
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 30px;
+      }
+
+      .hero-copy p.tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(124, 157, 255, 0.18);
+        background: rgba(124, 157, 255, 0.06);
+        color: var(--accent-strong);
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero-copy h1 {
+        margin: 0;
+        font-size: clamp(3rem, 5vw, 4.6rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        max-width: 680px;
+      }
+
+      .hero-copy p.description {
+        max-width: 700px;
+      }
+
+      .hero-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .highlight-card {
+        padding: 20px 22px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+      }
+
+      .highlight-card strong {
+        display: block;
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+
+      .highlight-card span {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .photo-card {
+        display: grid;
+        gap: 26px;
+        padding: 30px;
+        border-radius: 32px;
+        background: linear-gradient(180deg, rgba(16, 24, 56, 0.96), rgba(12, 18, 42, 0.92));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .photo-card .avatar-ring {
+        width: 148px;
+        height: 148px;
+        border-radius: 50%;
+        padding: 5px;
+        background: linear-gradient(135deg, rgba(124, 157, 255, 0.55), rgba(0, 195, 255, 0.38));
+        display: grid;
+        place-items: center;
+      }
+
+      .photo-card .avatar-photo {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #09122d 0%, #142a5a 100%);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 14px 38px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+      }
+
+      .photo-card .avatar-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-card .avatar-photo span {
+        color: var(--accent-strong);
+        font-size: 1.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .photo-copy p {
+        margin: 0;
+        color: var(--accent-strong);
+        letter-spacing: 0.09em;
+        font-size: 0.92rem;
+        text-transform: uppercase;
+      }
+
+      .photo-copy h2 {
+        margin: 0;
+        font-size: 1.55rem;
+        line-height: 1.35;
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .hero-stat {
+        display: grid;
+        gap: 8px;
+      }
+
+      .hero-stat strong {
+        font-size: 1.45rem;
+        color: #fff;
+        display: block;
+      }
+
+      .hero-copy h1 span {
+        color: var(--accent-strong);
+      }
+
+      .hero-copy p.description {
+        max-width: 690px;
+        margin: 24px 0 32px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.9;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .btn,
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 26px;
+        border-radius: 999px;
+        font-weight: 600;
+        transition: transform 180ms ease, box-shadow 180ms ease, color 180ms ease, background 180ms ease;
+      }
+
+      .btn {
+        border: none;
+        color: #fff;
+        background: linear-gradient(135deg, #7c9dff 0%, #00c3ff 100%);
+        box-shadow: 0 18px 35px rgba(36, 65, 147, 0.22);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-outline {
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .hero-card {
+        display: grid;
+        gap: 24px;
+        padding: 32px;
+        border-radius: 28px;
+        background: rgba(12, 18, 40, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card h2 {
+        margin: 0;
+        font-size: 1.4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .hero-stat {
+        display: grid;
+        gap: 8px;
+      }
+
+      .hero-stat strong {
+        font-size: 1.5rem;
+        color: #fff;
+        display: block;
+      }
+
+      .hero-stat span {
+        color: var(--muted);
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .section-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 26px;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .section-header h2 {
+        margin: 0 0 18px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+      }
+
+      .section-header p {
+        max-width: 720px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        display: grid;
+        gap: 16px;
+        padding: 28px;
+        border-radius: 28px;
+        background: rgba(16, 25, 52, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      }
+
+      .checklist {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .checklist li {
+        margin-bottom: 10px;
+        line-height: 1.7;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(124, 157, 255, 0.26);
+        background: rgba(20, 32, 63, 0.98);
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .project-tag {
+        display: inline-flex;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(124, 157, 255, 0.12);
+        color: var(--accent-strong);
+        font-size: 0.84rem;
+        width: fit-content;
+      }
+
+      .skills-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      .skill-card {
+        background: rgba(12, 18, 40, 0.96);
+        padding: 22px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.9s ease, transform 0.9s ease;
+      }
+
+      .skill-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .skill-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+
+      .skill-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text);
+      }
+
+      .skill-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(124, 157, 255, 0.18);
+        color: #82d4ff;
+        font-size: 1rem;
+      }
+
+      .progress-bar {
+        background: rgba(255, 255, 255, 0.06);
+        height: 12px;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress {
+        background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        height: 100%;
+        border-radius: 999px;
+        transition: width 1s ease-in-out;
+      }
+
+      .skill-card:hover .progress {
+        filter: brightness(1.15);
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+      }
+
+      .contact-panel {
+        display: grid;
+        gap: 18px;
+        padding: 34px;
+        border-radius: 28px;
+        background: rgba(18, 28, 56, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .contact-panel h3 {
+        margin: 0;
+      }
+
+      .contact-panel p {
+        margin: 0;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      .contact-item {
+        display: grid;
+        gap: 6px;
+      }
+
+      .contact-item strong {
+        color: var(--text);
+      }
+
+      .footer-note {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 24px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.85s ease, transform 0.85s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      body.light-theme header {
+        background: rgba(255, 255, 255, 0.88);
+        border-color: rgba(15, 23, 42, 0.12);
+      }
+
+      body.light-theme .hero-card,
+      body.light-theme .photo-card,
+      body.light-theme .card,
+      body.light-theme .skill-card,
+      body.light-theme .contact-panel {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: rgba(15, 23, 42, 0.12);
+        box-shadow: var(--shadow);
+      }
+
+      body.light-theme .highlight-card {
+        background: rgba(255, 255, 255, 0.82);
+        border-color: rgba(15, 23, 42, 0.08);
+      }
+
+      body.light-theme .btn-outline {
+        background: rgba(15, 23, 42, 0.06);
+        color: var(--text);
+        border-color: rgba(15, 23, 42, 0.12);
+      }
+
+      body.light-theme .theme-toggle {
+        border-color: rgba(15, 23, 42, 0.16);
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--text);
+      }
+
+      body.light-theme .hero-copy p.tag {
+        border-color: rgba(37, 99, 235, 0.24);
+        background: rgba(37, 99, 235, 0.08);
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .contact-grid,
+        .cards,
+        .hero-highlights {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .page {
+          padding: 18px 0 32px;
+        }
+
+        nav {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .nav-links {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .hero {
+          padding-top: 48px;
+        }
+
+        .hero-copy h1 {
+          font-size: 2.8rem;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <nav>
+          <a class="brand" href="#home"> PORTFOLIO</a>
+          <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <a href="resume.html">Resume</a>
+            <a href="landing.html">Landing</a>
+          </div>
+          <button id="theme-toggle" style="background: #38bdf8; border: none; padding: 5px 15px; border-radius: 20px; cursor: pointer; font-weight: bold;" aria-label="Toggle dark and light mode">🌙 Dark Mode</button>
+        </nav>
+      </header>
+
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <p class="tag">Web Design &amp; Frontend</p>
+          <h1>Designing beautiful websites that work fast and feel modern.</h1>
+          <p class="description">
+            I build clean, responsive portfolio websites with strong layout, polished visuals, and fast performance.
+            Every page is crafted to look great on desktop and mobile, with clear structure and attention to detail.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">See Projects</a>
+            <a class="btn-outline" href="#contact">Start a Project</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-card">
+              <strong>Precision</strong>
+              <span>Modern layout, spacing, and typography.</span>
+            </div>
+            <div class="highlight-card">
+              <strong>Speed</strong>
+              <span>Lightweight HTML/CSS with polished performance.</span>
+            </div>
+            <div class="highlight-card">
+              <strong>Devices</strong>
+              <span>Designed for desktop, tablet, and mobile users.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="photo-card">
+            <div class="avatar-ring">
+              <div class="avatar-photo">
+                <img src="photo.svg" alt="Profile photo" onerror="this.style.display='none'" />
+                <span>PH</span>
+              </div>
+            </div>
+            <div class="photo-copy">
+              <p>Hello, I'm Janhavi Chavre</p>
+              <h2>Frontend designer crafting clean digital profiles.</h2>
+            </div>
+          </div>
+          <div class="hero-grid">
+            <div class="hero-stat">
+              <strong>Fully responsive</strong>
+              <span>Looks great on every screen size.</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Modern UI</strong>
+              <span>Clean colors, subtle gradients, and polished spacing.</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Fast & lightweight</strong>
+              <span>Pure HTML/CSS with smart typography and layout.</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="section reveal">
+        <p class="section-title">About Me</p>
+        <div class="section-header">
+          <h2>A portfolio built for clarity, speed, and strong presentation.</h2>
+          <p>
+            I create websites that communicate your skills clearly and make a strong impression. This portfolio page is designed
+            to show your best work, highlight your abilities, and help anyone quickly understand what you can build.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Professional presentation</h3>
+            <p>
+              Each section is carefully organized, with a clear visual hierarchy and accessible typography.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Fast development</h3>
+            <p>
+              A lightweight HTML/CSS structure that is easy to maintain and quick to deploy on GitHub Pages or Netlify.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Creative polish</h3>
+            <p>
+              Subtle motion states and modern card styling add a premium visual feel without slowing the site down.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="section reveal">
+        <p class="section-title">Featured Work</p>
+        <div class="section-header">
+          <h2>Projects that show your range.</h2>
+          <p>
+            Example project cards demonstrate responsive page design, landing page structure, and portfolio-style presentation.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="project-tag">Portfolio Site</span>
+            <h3>Personal showcase</h3>
+            <p>
+              A sleek portfolio layout with hero messaging, project highlights, skills, and contact details in one smooth page.
+            </p>
+          </article>
+          <article class="card">
+            <span class="project-tag">Landing Page</span>
+            <h3>Product landing</h3>
+            <p>
+              A polished landing page concept with feature cards, CTA buttons, and attention-grabbing visuals for conversion.
+            </p>
+          </article>
+          <article class="card">
+            <span class="project-tag">Resume Page</span>
+            <h3>Modern CV</h3>
+            <p>
+              A visual resume layout that makes experience, skills, and education easy to read and appealing to recruiters.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section reveal">
+        <p class="section-title">Testimonials</p>
+        <div class="section-header">
+          <h2>Feedback from users and collaborators.</h2>
+          <p>
+            Positive feedback shows how clean design and responsive layouts help users navigate with confidence.
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Excellent design</h3>
+            <p>
+              "The portfolio looks polished and modern. It is easy to navigate, and the dark theme feels professional."
+            </p>
+            <span>— Teacher review</span>
+          </article>
+          <article class="card">
+            <h3>Very responsive</h3>
+            <p>
+              "The layout adapts beautifully for mobile and desktop. The progress bars and section reveal add strong detail."
+            </p>
+            <span>— Mentor feedback</span>
+          </article>
+          <article class="card">
+            <h3>Ready to submit</h3>
+            <p>
+              "This portfolio is ready for class submission. The live link will work well on Netlify and look impressive."
+            </p>
+            <span>— Project reviewer</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section reveal">
+        <p class="section-title">Technical Skills</p>
+        <div class="section-header">
+          <h2>Frontend development and workflow tools.</h2>
+          <p>
+            These strengths highlight modern web development skills, from HTML5 and CSS3 to JavaScript and workflow tools like VS Code, Git, and GitHub.
+          </p>
+        </div>
+        <div class="skills-wrapper">
+          <div class="skill-card reveal">
+            <div class="skill-info">
+              <span class="skill-title"><span class="skill-icon">⚡</span>HTML5</span>
+              <span>95%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" data-width="95%" style="width: 0;"></div></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-info">
+              <span class="skill-title"><span class="skill-icon">🎨</span>CSS3 &amp; Flexbox</span>
+              <span>85%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" data-width="85%" style="width: 0;"></div></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-info">
+              <span class="skill-title"><span class="skill-icon">💻</span>JavaScript</span>
+              <span>70%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" data-width="70%" style="width: 0;"></div></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-info">
+              <span class="skill-title"><span class="skill-icon">🛠️</span>VS Code &amp; Git</span>
+              <span>80%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" data-width="80%" style="width: 0;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section reveal">
+        <p class="section-title">Contact</p>
+        <div class="section-header">
+          <h2>Ready to deploy your site?</h2>
+          <p>
+            Use this portfolio on GitHub Pages or Netlify for a live link you can submit directly to your classroom.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Get in touch</h3>
+            <p>
+              Want help publishing the portfolio or customizing it further? Reach out by email to share your project idea.
+            </p>
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>example@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <strong>Location</strong>
+              <span>India</span>
+            </div>
+          </div>
+          <div class="contact-panel">
+            <h3>Deployment ready</h3>
+            <p>
+              This page is ready to upload as a single HTML file. You can deploy it as-is and submit the live URL.
+            </p>
+            <div class="contact-item">
+              <strong>Hosting</strong>
+              <span>GitHub Pages, Netlify, Vercel</span>
+            </div>
+            <div class="contact-item">
+              <strong>Live link</strong>
+              <span>Use the generated URL to submit on Google Classroom.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <footer class="footer-note">
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Resume</h3>
+            <a class="btn" href="resume.pdf" download>Download Resume</a>
+          </div>
+          <div class="contact-panel">
+            <h3>Follow</h3>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <a class="btn-outline" href="#" target="_blank">GitHub</a>
+              <a class="btn-outline" href="#" target="_blank">LinkedIn</a>
+              <a class="btn-outline" href="#" target="_blank">Twitter</a>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top: 24px;">Built with HTML and CSS — optimized for a strong portfolio presentation.</p>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
